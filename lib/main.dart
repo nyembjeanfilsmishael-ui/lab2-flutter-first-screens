@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 void main() {
   runApp(const MyApp());
@@ -9,12 +9,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<String> personalItems = [
-      'Mishael — Computer Science Student',
-      'Contact : +237 600 000 000',
-      'Objectif : Mobile & Software Development',
-    ];
-
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
@@ -23,19 +17,21 @@ class MyApp extends StatelessWidget {
       ),
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('My Personal List'),
+          title: const Text('Overflow Fixed'),
         ),
-        body: ListView.builder(
-          padding: const EdgeInsets.all(16),
-          itemCount: personalItems.length,
-          itemBuilder: (context, index) {
-            return Card(
-              child: ListTile(
-                leading: const Icon(Icons.person),
-                title: Text(personalItems[index]),
+        body: const Padding(
+          padding: EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Icon(Icons.warning, size: 32),
+              SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Ceci est un texte volontairement tres long dans un Row avec Expanded pour eviter toute erreur de debordement horizontal RenderFlex overflowed.',
+                ),
               ),
-            );
-          },
+            ],
+          ),
         ),
       ),
     );
